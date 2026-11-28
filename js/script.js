@@ -990,8 +990,9 @@ document.querySelectorAll('[data-row]').forEach(row => {
   });
 })();
 
-// ---------- Mini focení 6. 12.: opens on arrival, once per visit; "Teď ne" keeps it shut for
-// three days and leaves a small tab in the corner. Everything about the offer lives in MINI —
+// ---------- Mini focení 6. 12.: never opens on its own (a full-screen offer on arrival hurts
+// visitors and Google alike). A small card in the corner appears once the cookie choice is made and
+// the visitor has scrolled a bit; the card, the homepage strip or a shared ?mini link open the offer. Everything about the offer lives in MINI —
 // mark a slot as taken by moving it to `taken`; after `until` the offer disappears on its own ----------
 (() => {
   const MINI = {
@@ -1008,11 +1009,11 @@ document.querySelectorAll('[data-row]').forEach(row => {
   };
   if (Date.now() > Date.parse(MINI.until)) return;
   if (/kontakt|darkovy-poukaz|obchodni-podminky|ochrana-osobnich-udaju|\/en(\.html)?$/.test(location.pathname)) return;
+  // Google Ads landing pages stay about what the ad promised
+  if (/newborn-foceni-brno|tehotenske-foceni-brno|galerie-rodinna-fotografie|galerie-detsky-portret|galerie-video-pribeh|album-k-vytisteni/.test(location.pathname)) return;
   if (!window.HTMLDialogElement) return;
 
-  const SNOOZE = 'mini-offer-snooze', SEEN = 'mini-offer-seen';
   const store = (s, k, v) => { try { return v === undefined ? s.getItem(k) : s.setItem(k, v); } catch (e) { return null; } };
-  const snoozed = Number(store(localStorage, SNOOZE)) > Date.now();
 
   const free = MINI.slots.filter(s => !MINI.taken.includes(s));
   const slotChips = MINI.slots.map(s => {
@@ -1101,7 +1102,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
   // the site's custom cursor lives in <body>, which a modal dialog covers from the top layer,
   // so it moves into the dialog while it is open and back out afterwards
   const cursorEls = () => document.querySelectorAll('.cursor-dot, .cursor-point');
-  const open = () => { dlg.showModal(); dlg.append(...cursorEls()); tab.hidden = true; store(sessionStorage, SEEN, '1'); startShow(); };
+  const open = () => { dlg.showModal(); dlg.append(...cursorEls()); tab.hidden = true; startShow(); };
   // × and "Teď ne" are submit buttons of the method="dialog" form, so the browser closes it natively;
   // the listener is only a backup
   dlg.querySelector('.mini-close').addEventListener('click', e => { e.preventDefault(); dlg.close('later'); });
@@ -1109,10 +1110,13 @@ document.querySelectorAll('[data-row]').forEach(row => {
   dlg.addEventListener('close', () => {
     clearInterval(timer); timer = null;
     document.body.append(...cursorEls());
-    store(localStorage, SNOOZE, String(Date.now() + 3 * 864e5));
     showTab();
   });
   tab.querySelector('.mini-tab-open').addEventListener('click', open);
+
+  // homepage: the offer also sits in the page itself as a quiet strip
+  const strip = document.querySelector('.mini-strip');
+  if (strip) { strip.hidden = false; strip.addEventListener('click', e => { e.preventDefault(); open(); }); }
 
   // the chosen time and place travel to the contact form in the link
   const go = dlg.querySelector('.mini-go');
@@ -1127,20 +1131,11 @@ document.querySelectorAll('[data-row]').forEach(row => {
 
   // a shared link (innaguba.com/?mini, or /mini-foceni/ which forwards there) always opens the offer
   if (new URLSearchParams(location.search).has('mini')) { setTimeout(open, 500); return; }
-  // visitors from the business card (?vizitka) get the discount bar instead — for the rest of the
-  // visit the offer stays a corner card and never pops up on its own
-  if (new URLSearchParams(location.search).has('vizitka')) store(sessionStorage, 'from-vizitka', '1');
-  if (snoozed || store(sessionStorage, SEEN) || store(sessionStorage, 'from-vizitka')) { showTab(); return; }
-  // homepage: the hero film comes first. The corner card is there from the start and the offer
-  // opens once the visitor scrolls past the hero (or after 20 s if they stay and watch)
-  if (/^\/(index\.html)?$/.test(location.pathname)) {
-    showTab();
-    let done = false;
-    const fire = () => { if (done || dlg.open) return; done = true; removeEventListener('scroll', onScroll); clearTimeout(wait); if (!store(sessionStorage, SEEN)) open(); };
-    const onScroll = () => { if (scrollY > innerHeight * 0.7) fire(); };
-    addEventListener('scroll', onScroll, { passive: true });
-    const wait = setTimeout(fire, 20000);
-    return;
-  }
-  setTimeout(open, 700);
+  // the corner card waits until the cookie bar is answered and the visitor has scrolled past
+  // most of the first screen, so there is never more than one thing over the page
+  let scrolled = false;
+  const ready = () => { if (scrolled && store(localStorage, 'cookie-consent-v2')) showTab(); };
+  const onScroll = () => { if (scrollY > innerHeight * 0.7) { scrolled = true; removeEventListener('scroll', onScroll); ready(); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  if (bar) new MutationObserver(ready).observe(bar, { attributes: true, attributeFilter: ['hidden'] });
 })();

@@ -2227,6 +2227,9 @@
   .cookie-reject { font-size: var(--fs-body); font-weight:700; letter-spacing:0.05em; color: var(--ink-body); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
   .cookie-accept { display:inline-block; font-size: var(--fs-body); font-weight:700; letter-spacing:0.1em; text-transform:uppercase; border:1px solid var(--ink); padding:12px 24px; background:none; color: var(--ink); cursor:pointer; transition: background .2s ease, color .2s ease; white-space:nowrap; }
   .cookie-accept:hover { background: var(--ink); color:#fff; }
+  /* mobile gets the one-line version of the cookie text, the link explains the rest */
+  .cookie-short { display:none; }
+  @media (max-width:700px){ .cookie-long { display:none; } .cookie-short { display:inline; } }
   @media (max-width:700px){ .cookie-bar { padding: var(--space-3); flex-direction:column; align-items:flex-start; } .cookie-actions{ width:100%; justify-content:space-between; } }
   /* softened to the site's own voice, per direct feedback — the bar used bold 700-weight
      controls nothing else on the site uses, so it read like a foreign plugin. Now: quieter
@@ -3102,6 +3105,13 @@
     .mini-tab-open span { font-size:19px; }
     .mini-tab-open svg { margin-left:auto; }
   }
+  /* homepage: the mini offer as a quiet strip in the page, instead of a popup */
+  .mini-strip { display:flex; flex-direction:column; align-items:center; gap: var(--space-1); margin: var(--space-6) auto; padding: var(--space-4) var(--space-3); border-top:1px solid var(--line); border-bottom:1px solid var(--line); text-align:center; color: var(--ink); text-decoration:none; }
+  .mini-strip[hidden] { display:none; }
+  .mini-strip-kicker { font-family: var(--sans); font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color: var(--ink-body); }
+  .mini-strip-title { font-family: var(--serif); font-size: clamp(24px, 3vw, 32px); line-height:1.15; color: var(--ink-heading); }
+  .mini-strip-title em { font-style:italic; }
+  .mini-strip .proof-teaser-link { margin-top: var(--space-1); }
   @media (prefers-reduced-motion: reduce){ .mini-offer[open], .mini-offer[open]::backdrop, .mini-tab { animation:none; } .mini-photos img { transition:none; } }
 
   /* Articles (rady-pred-focenim + clanky): reuse .legal-content's reading column, add h2 + photos */
