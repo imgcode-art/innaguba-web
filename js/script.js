@@ -264,13 +264,15 @@ document.querySelectorAll('[data-row]').forEach(row => {
     if (params.has('vizitka')) lines.push('Mám slevu 10 % z vizitky.');
     // from the mini-focení offer: the chosen time goes into Kdy, the place into Kde
     if (params.has('mini')) {
-      if (select) select.value = 'Vánoční mini focení 6. 12.';
+      if (select) select.value = 'Vánoční mini focení';
       const termin = form.querySelector('[name="termin"]');
+      const den = params.get('den');
       const cas = params.get('cas');
-      if (termin) termin.add(new Option(cas ? `neděle 6. 12. v ${cas}` : 'neděle 6. 12.', cas ? `6. 12. v ${cas}` : '6. 12.', true, true), 1);
+      const kdy = den ? `neděle ${den}${cas ? ` v ${cas}` : ''}` : '';
+      if (termin && kdy) termin.add(new Option(kdy, kdy.replace('neděle ', ''), true, true), 1);
       const misto = form.querySelector('[name="misto"]');
       if (misto && [...misto.options].some(o => o.value === params.get('misto'))) misto.value = params.get('misto');
-      lines.push(cas ? `Chtěli bychom si rezervovat vánoční mini focení v neděli 6. 12. v ${cas}.` : 'Chtěli bychom si rezervovat vánoční mini focení v neděli 6. 12.');
+      lines.push(kdy ? `Chtěli bychom si rezervovat vánoční mini focení na ${kdy.replace('neděle', 'neděli')}.` : 'Chtěli bychom si rezervovat vánoční mini focení.');
     }
     const zprava = form.querySelector('[name="zprava"]');
     if (lines.length && zprava && !zprava.value) zprava.value = lines.join(' ') + ' ';
@@ -990,15 +992,18 @@ document.querySelectorAll('[data-row]').forEach(row => {
   });
 })();
 
-// ---------- Mini focení 6. 12.: never opens on its own (a full-screen offer on arrival hurts
+// ---------- Mini focení 6. and 13. 12.: never opens on its own (a full-screen offer on arrival hurts
 // visitors and Google alike). A small card in the corner appears once the cookie choice is made and
 // the visitor has scrolled a bit; the card, the homepage strip or a shared ?mini link open the offer. Everything about the offer lives in MINI —
-// mark a slot as taken by moving it to `taken`; after `until` the offer disappears on its own ----------
+// mark a slot as taken by adding it to that day's `taken`; each day drops out on its morning and
+// the whole offer disappears after the last one ----------
 (() => {
   const MINI = {
-    until: '2026-12-06T09:00:00+01:00',
+    days: [
+      { date: '6. 12.', until: '2026-12-06T09:00:00+01:00', taken: [] },
+      { date: '13. 12.', until: '2026-12-13T09:00:00+01:00', taken: [] },
+    ],
     slots: ['9:40', '10:20', '11:00', '13:40', '14:20'],
-    taken: [],
     photos: [
       ['mini-vanoce', 'Holčička leží u vánočního stromečku nad knížkou'],
       ['mini-pusinky', 'Maminka a tatínek dávají miminku pusu na hlavu'],
@@ -1007,7 +1012,10 @@ document.querySelectorAll('[data-row]').forEach(row => {
       ['mini-polibek', 'Rodiče se líbají a mezi nimi vykukují nožičky miminka'],
     ],
   };
-  if (Date.now() > Date.parse(MINI.until)) return;
+  const days = MINI.days.filter(d => Date.now() < Date.parse(d.until));
+  if (!days.length) return;
+  // "Neděle 6. a 13. 12.", or just the one day that is left
+  const when = days.length > 1 ? `${days.map(d => d.date.split(' ')[0]).join(' a ')} 12.` : days[0].date;
   if (/kontakt|darkovy-poukaz|obchodni-podminky|ochrana-osobnich-udaju|\/en(\.html)?$/.test(location.pathname)) return;
   // Google Ads landing pages stay about what the ad promised
   if (/newborn-foceni-brno|tehotenske-foceni-brno|galerie-rodinna-fotografie|galerie-detsky-portret|galerie-video-pribeh|album-k-vytisteni/.test(location.pathname)) return;
@@ -1015,11 +1023,13 @@ document.querySelectorAll('[data-row]').forEach(row => {
 
   const store = (s, k, v) => { try { return v === undefined ? s.getItem(k) : s.setItem(k, v); } catch (e) { return null; } };
 
-  const free = MINI.slots.filter(s => !MINI.taken.includes(s));
-  const slotChips = MINI.slots.map(s => {
-    const off = MINI.taken.includes(s);
+  // open days only; the first one with a free slot starts selected
+  const openDays = days.filter(d => MINI.slots.some(s => !d.taken.includes(s)));
+  const slotChips = day => MINI.slots.map(s => {
+    const off = day.taken.includes(s);
     return `<label><input type="radio" name="mini-cas" value="${s}"${off ? ' disabled' : ''}><span${off ? ' aria-label="' + s + ', obsazeno"' : ''}>${s}</span></label>`;
   }).join('');
+  const dayChips = openDays.map((d, i) => `<label><input type="radio" name="mini-den" value="${d.date}"${i ? '' : ' checked'}><span>Neděle ${d.date}</span></label>`).join('');
 
   const dlg = document.createElement('dialog');
   dlg.className = 'mini-offer';
@@ -1028,7 +1038,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
     <div class="mini-photos" aria-hidden="true"></div>
     <form class="mini-body" method="dialog" tabindex="-1" autofocus>
       <button class="mini-close" value="later" aria-label="Zavřít nabídku">×</button>
-      <p class="mini-kicker">Neděle 6.12. v&nbsp;Brně</p>
+      <p class="mini-kicker">Neděle ${when} v&nbsp;Brně</p>
       <h2 id="mini-title">Vánoční <em>mini</em> focení</h2>
       <p class="mini-lead">Krátké, přirozené a&nbsp;bez stresu. Rodinné fotky, které dáte babičkám pod stromeček nebo pošlete v&nbsp;přání, i&nbsp;když na velké focení teď není čas.</p>
       <dl class="mini-facts">
@@ -1037,14 +1047,15 @@ document.querySelectorAll('[data-row]').forEach(row => {
         <div><dt>Místo</dt><dd>v&nbsp;ateliéru u&nbsp;stromečku, nebo v&nbsp;přírodě</dd></div>
         <div class="mini-price"><dt>Cena</dt><dd>2 900 <span>Kč</span></dd></div>
       </dl>
-      ${free.length ? `
-      <fieldset class="mini-pick"><legend>Vyberte si čas</legend><div class="mini-chips" style="--n:${MINI.slots.length}">${slotChips}</div></fieldset>
+      ${openDays.length ? `
+      ${openDays.length > 1 ? `<fieldset class="mini-pick"><legend>Který den?</legend><div class="mini-chips">${dayChips}</div></fieldset>` : ''}
+      <fieldset class="mini-pick"><legend>Vyberte si čas</legend><div class="mini-chips mini-slots" style="--n:${MINI.slots.length}">${slotChips(openDays[0])}</div></fieldset>
       <fieldset class="mini-pick"><legend>Kde budeme fotit?</legend><div class="mini-chips">
         <label><input type="radio" name="mini-misto" value="v ateliéru"><span>U stromečku v ateliéru</span></label>
         <label><input type="radio" name="mini-misto" value="venku v přírodě"><span>V přírodě</span></label>
       </div></fieldset>
       <div class="mini-actions">
-        <a class="about-cta-btn mini-go" href="/kontakt.html?mini=1#kontakt">Rezervovat termín</a>
+        <a class="about-cta-btn mini-go" href="/kontakt.html?mini=1&amp;den=${encodeURIComponent(openDays[0].date)}#kontakt">Rezervovat termín</a>
         <button class="mini-later" value="later">Teď ne</button>
       </div>`
       : `<p class="mini-note">Všechny termíny jsou už obsazené. Děkuji za zájem!</p>
@@ -1056,12 +1067,12 @@ document.querySelectorAll('[data-row]').forEach(row => {
   // its own × hides it for the rest of the visit
   const tab = document.createElement('aside');
   tab.className = 'mini-tab';
-  tab.setAttribute('aria-label', 'Vánoční mini focení 6. 12.');
+  tab.setAttribute('aria-label', `Vánoční mini focení ${when}`);
   tab.hidden = true;
   tab.innerHTML = `
     <button type="button" class="mini-tab-open">
       <img src="/images/mini-foceni/${MINI.photos[0][0]}-600.webp?v=2" alt="" width="48" height="60">
-      <span><small>Neděle 6.12.</small><b>Vánoční <em>mini</em> focení</b></span>
+      <span><small>Neděle ${when}</small><b>Vánoční <em>mini</em> focení</b></span>
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
     <button type="button" class="mini-tab-x" aria-label="Skrýt">×</button>`;
@@ -1116,12 +1127,19 @@ document.querySelectorAll('[data-row]').forEach(row => {
 
   // homepage: the offer also sits in the page itself as a quiet strip
   const strip = document.querySelector('.mini-strip');
-  if (strip) { strip.hidden = false; strip.addEventListener('click', e => { e.preventDefault(); open(); }); }
+  if (strip) { strip.querySelector('.mini-strip-kicker').innerHTML = `Neděle ${when} v&nbsp;Brně`; strip.hidden = false; strip.addEventListener('click', e => { e.preventDefault(); open(); }); }
 
   // the chosen time and place travel to the contact form in the link
   const go = dlg.querySelector('.mini-go');
-  if (go) dlg.addEventListener('change', () => {
+  if (go) dlg.addEventListener('change', e => {
+    // another day: its own taken slots, and the chosen time starts over
+    if (e.target.name === 'mini-den') {
+      const day = openDays.find(d => d.date === e.target.value);
+      dlg.querySelector('.mini-slots').innerHTML = slotChips(day);
+    }
     const q = new URLSearchParams({ mini: '1' });
+    const den = dlg.querySelector('[name="mini-den"]:checked');
+    if (den) q.set('den', den.value); else q.set('den', openDays[0].date);
     const cas = dlg.querySelector('[name="mini-cas"]:checked');
     const misto = dlg.querySelector('[name="mini-misto"]:checked');
     if (cas) q.set('cas', cas.value);
