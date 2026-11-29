@@ -683,22 +683,6 @@ document.querySelectorAll('[data-row]').forEach(row => {
     document.fonts?.ready.then(fitHeroKicker);
   }
 
-  // ---------- Homepage: hero curtain reveal — proof-block's min-height (css/
-  // home-theme.css, .hero-curtain-stack .proof-block) needs to match hero's
-  // rendered height exactly, so proof-block always fully covers hero before
-  // hero stops being pinned, with no leftover gap on either side. CSS alone
-  // can't read a sibling's height, so this measures it and writes it to
-  // --hero-h on load/resize. ----------
-  const curtainHero = document.querySelector('.hero-curtain-stack .hero-collage');
-  if (curtainHero) {
-    const syncCurtainHeroHeight = () => {
-      document.documentElement.style.setProperty('--hero-h', `${curtainHero.getBoundingClientRect().height}px`);
-    };
-    syncCurtainHeroHeight();
-    window.addEventListener('load', syncCurtainHeroHeight);
-    window.addEventListener('resize', syncCurtainHeroHeight);
-  }
-
   // ---------- Homepage: footer reveal — the stage before the footer is position:sticky
   // (css/home-theme.css, .footer-reveal-stage) and pins while the footer slides up over it.
   // Its top offset has to depend on its own height: if it fits under the header it pins
