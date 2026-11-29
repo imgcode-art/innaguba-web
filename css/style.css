@@ -1303,6 +1303,14 @@
        that wrapped wherever it ran out, leaving "rejstříku" orphaned */
     .footer-imprint > span { display:block; }
     .footer-imprint .footer-imprint-sep { display:none; }
+    /* 29 Nov: link blocks hang on one left edge (Pro vás starts at the half), and the
+       social links share one line, so the footer is two rows shorter */
+    .footer-col { text-align:left; }
+    .footer-cols > .footer-col { display:flex; flex-wrap:wrap; gap: 10px 1.2em; }
+    .footer-cols > .footer-col h5 { flex-basis:100%; margin-bottom: calc(var(--space-2) - 10px); }
+    .footer-cols > .footer-col a { margin-bottom:0; }
+    .footer-bottom { align-items:flex-start; text-align:left; }
+    .footer-legal { justify-content:flex-start; }
   }
   /* Mobile/tablet: same "fills the screen under the header" ending as desktop — at the end
      of the page the dark footer now reaches right up to the line under the header instead of
