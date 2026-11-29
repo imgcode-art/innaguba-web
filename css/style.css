@@ -3130,6 +3130,18 @@
   .article-list a { text-decoration:none !important; }
   .article-list strong { display:block; font-family: var(--serif); font-size: var(--fs-heading); font-weight:600; }
   .article-body { padding-bottom: var(--space-4); }
+  /* Reading typography for the articles only (legal pages keep .legal-content's small text):
+     long-form copy needs a larger size than the 16px UI text, ~65–75 characters per line
+     and darker ink, so the column narrows as the type grows */
+  .article-body { max-width: 680px; }
+  .article-body p, .article-body li { font-size: clamp(18px, 0.9rem + 0.4vw, 20px); line-height:1.7; color: rgba(17,17,17,0.88); }
+  .article-body p { margin-bottom: 1em; }
+  .article-body .article-lead { font-size: clamp(21px, 1.8vw, 26px); line-height:1.45; margin-bottom: 1.4em; }
+  .article-body h2 { font-size: clamp(26px, 2.4vw, 34px); line-height:1.2; margin: 1.8em 0 0.5em; }
+  .article-body figure { margin: 2em 0; }
+  .article-body figcaption, .article-meta { font-size:15px; }
+  .article-body table { font-size: clamp(16px, 0.85rem + 0.3vw, 18px); }
+  .article-list strong { font-size: clamp(22px, 2vw, 28px); }
   .cenik-article-link { text-align:center; margin-top: var(--space-6); }
   .page-intro-links { display:flex; flex-wrap:wrap; gap: 0 var(--space-5); }
   @media (max-width:900px){ .page-intro-links { justify-content:center; } }
