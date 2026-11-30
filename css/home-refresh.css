@@ -4,6 +4,9 @@
 /* one photo language: the homepage is black & white, colour stays in the galleries and offers */
 body .proof-photo img, body .proof-photo:not(.proof-photo-now) img, .reassure-video img, .pg .pcard .thumb img, .memory-section video, .closing-video-bg, .mini-tab-open img, .rg .card .thumb img { filter: grayscale(1) contrast(1.05); }
 
+/* the blurred colour previews that show while a photo loads go grey too, so a fast scroll never flashes colour */
+.ph:not(.hc-split-media):not(.hc-mobile-slide) { filter: grayscale(1); }
+
 /* no white mats or shadows around the then/now photos */
 .proof-photo, .proof-photo-col:last-of-type .proof-photo { border:0 !important; box-shadow:none !important; }
 
