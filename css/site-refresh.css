@@ -1,0 +1,62 @@
+/* Site-wide refresh (30. 11. 2026): the same calm rules the homepage got, on every page.
+   Loaded right after style.css; homepage-only choices live in home-refresh.css. */
+
+/* lighter header rule */
+header::after { background: var(--line); }
+
+/* no drop shadows around photos, cards and bars; cards keep their hairline borders */
+.voucher-card { box-shadow:none; outline:1px solid var(--line); }
+.mini-tab, .cookie-bar, .pb-badge { box-shadow:none !important; }
+.pb-card:hover, .pb-standout .proof-teaser-link:hover, .pb-card:not(.pb-recommended):not(.pb-standout) .proof-teaser-link:hover { box-shadow:none !important; transform:none !important; }
+.about-intro-photo.ab-hero-photo, .about-intro-photo-back { box-shadow:none !important; }
+
+/* italic only in each page's main headline (h1); everything smaller is set upright */
+h2 em, h3 em, .closing-title em, .mini-strip-title em, .mini-tab-open em, .mini-offer h2 em, .rg .card .card-quote em,
+.rg .card .card-service, .refs-google-score, .process-num, .next-step-num, .why-me-card::before, .pb-badge, .pb-note.pb-save,
+.page-header .side, .proof-intro-sub, .reassure-answer, .pgg-line, .story-card-item .story-chapter, .story-media-caption,
+.contact-info-caption, .contact-info-intro, .vcard-meta, .vquote cite span, .closing-punch, .hero-note, .hc-subnote, .cf-optional { font-style:normal !important; }
+
+/* one text-link style: sentence case, underlined; the ceník buttons keep their button look */
+.proof-teaser-link:not(.pb-card .proof-teaser-link), .pg .pcard .pcard-link { font-size:15px; letter-spacing:0; text-transform:none; text-underline-offset:5px; }
+
+/* the dark-section "Prohlédnout videa" button is solid like every other main button */
+.memory-cta { background:#F5F3EF !important; color:#111 !important; border-color:#F5F3EF !important; }
+.memory-cta:hover { background:transparent !important; color:#F5F3EF !important; }
+
+/* phones: no cards sliding over each other; plain lists everywhere */
+@media (max-width:900px){
+  .proof-photo-col, .rg .card, .story-card-item,
+  .price-bento-3 .pb-card:not(.pb-recommended):not(.pb-featured), .price-bento-3 .pb-recommended, .price-bento-3 .pb-card.pb-featured,
+  .cenik-category-2 { position:static !important; }
+  .proof-photo-col { margin-bottom: var(--space-5) !important; }
+  .rg .card, .story-card-item { padding-bottom: var(--space-7) !important; }
+  .price-bento-3 .pb-card:not(.pb-recommended):not(.pb-featured), .price-bento-3 .pb-recommended, .price-bento-3 .pb-card.pb-featured { padding-bottom:0 !important; margin-bottom: var(--space-5); }
+  .cenik-category-2 { margin-bottom:0 !important; }
+}
+@media (max-width:800px){
+  .pg .pcard { position:static; padding-bottom: var(--space-8); }
+  .pg .pcard:last-child { padding-bottom:0; }
+  .pg { margin-bottom:0; }
+  .pg .pcard .thumb { max-height:none; }
+}
+
+/* phones: the mini offer is a small tab in the corner instead of a bar across the screen */
+@media (max-width:760px){
+  .mini-tab { left:auto; right: var(--space-3); bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px) + var(--mini-lift, 0px)); }
+  .mini-tab-open { flex:none; padding:10px 4px 10px 14px; }
+  .mini-tab-open svg { margin-left: var(--space-1); }
+  .mini-tab-open img, .mini-tab-open small { display:none; }
+  .mini-tab-open span { font-size:17px; }
+}
+
+/* rhythm, same logic as the homepage: running text sits on the left edge; page headers, FAQ, reviews, prices, step grids and closing stay centred */
+.story-text, .story-text .story-title, .story-text p, .story-text .story-media-caption { text-align:left !important; }
+.story-text > * { margin-left:0 !important; margin-right:auto !important; }
+#why-label .wrap { justify-content:flex-start !important; align-items:flex-start !important; text-align:left !important; }
+#why-label h2 { text-align:left !important; margin-left:0 !important; }
+.story-card-item { text-align:left !important; align-items:flex-start; }
+.story-card-item > * { margin-left:0 !important; }
+
+/* one button style: the ceník "Chci …" buttons are solid like every other main button */
+.pb-card .proof-teaser-link { background: var(--ink) !important; color: var(--paper) !important; border-color: var(--ink) !important; }
+.pb-card .proof-teaser-link:hover { background: transparent !important; color: var(--ink) !important; }
