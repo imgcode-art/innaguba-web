@@ -3073,6 +3073,7 @@
   .mini-chips input:focus-visible + span { outline:2px solid var(--ink); outline-offset:2px; }
   .mini-chips input:disabled { cursor:not-allowed; }
   .mini-chips input:disabled + span { color: rgba(17,17,17,0.35); text-decoration: line-through; border-style:dashed; }
+  .mini-chips input:disabled + span small { display:inline-block; margin-left:0.35em; text-decoration:none; font-size:0.85em; }
   /* the button stays in reach when a short laptop screen makes the sheet scroll */
   .mini-actions { position:sticky; bottom:0; margin-top:auto; padding: var(--space-4) 0 var(--space-6); background: var(--paper); display:flex; align-items:center; gap: var(--space-4); flex-wrap:wrap; }
   .mini-note + .mini-actions { margin-top: var(--space-2); }
