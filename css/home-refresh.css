@@ -1,0 +1,60 @@
+/* Homepage refresh proposal (30. 11. 2026): calmer, one visual language.
+   Loaded after style.css + home-theme.css on index.html only, so it can be compared or dropped in one line. */
+
+/* 1. one photo language: the homepage is black & white, colour stays in the galleries */
+body .proof-photo img, body .proof-photo:not(.proof-photo-now) img, .reassure-video img, .pg .pcard .thumb img, .memory-section video, .closing-video-bg, .mini-tab-open img, .rg .card .thumb img { filter: grayscale(1) contrast(1.05); }
+
+/* 2. no drop shadows or white mats around photos; the voucher keeps a hairline so it still reads as a card */
+.proof-photo, .proof-photo-col:last-of-type .proof-photo { border:0 !important; box-shadow:none !important; }
+.voucher-card { box-shadow:none; outline:1px solid var(--line); }
+.mini-tab { box-shadow:none; }
+
+/* 3. rhythm: headings and body copy of the content sections sit on the left; hero, gift and closing stay centred */
+/* the old centring is set through section ids, hence !important */
+:is(#proof-intro-desktop, #work) .wrap { justify-content:flex-start !important; text-align:left !important; }
+:is(#proof-intro-desktop, #work) h2 { text-align:left !important; margin-left:0 !important; }
+.reassure-section, .reassure-section .reassure-col, .memory-section .memory-body, .memory-title { text-align:left; }
+.reassure-section .reassure-col > *, .memory-section .memory-body > * { margin-left:0; margin-right:auto; }
+.pg .pcard { align-items:flex-start; text-align:left; }
+.pg .pcard .pcard-link { align-self:flex-start; }
+.pg .pcard p { max-width:40ch; }
+
+/* 4. italic only in the hero headline */
+.section-label h2 em, .memory-title em, .gift-teaser h3 em, .closing-title em, .mini-strip-title em, .mini-tab-open em, .reassure-title em,
+.rg .card .card-quote em, .rg .card .card-service, .refs-google-score, .process-num { font-style:normal; }
+
+/* 5. one button style (solid, inverted on dark) and one text-link style (sentence case, underlined, no arrow) */
+.memory-cta { background:#F5F3EF !important; color:#111 !important; border-color:#F5F3EF !important; }
+.memory-cta:hover { background:transparent !important; color:#F5F3EF !important; }
+.proof-teaser-link, .pg .pcard .pcard-link { font-size:15px; letter-spacing:0; text-transform:none; text-underline-offset:5px; }
+
+/* 7. service cards no longer slide over each other on phones: a plain list */
+@media (max-width:800px){
+  .pg .pcard { position:static; padding-bottom: var(--space-8); }
+  .pg .pcard:last-child { padding-bottom:0; }
+  .pg { margin-bottom:0; }
+  .pg .pcard .thumb { max-height:none; }
+}
+/* same for the "tehdy / dnes" photos: one under the other, no sliding over */
+@media (max-width:900px){
+  .proof-photo-col { position:static !important; margin-bottom: var(--space-5) !important; }
+}
+
+/* 8. lighter header rule; on phones the mini offer is a small tab instead of a bar across the screen */
+header::after { background: var(--line); }
+@media (max-width:760px){
+  .mini-tab { left:auto; right: var(--space-3); bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px) + var(--mini-lift, 0px)); }
+  .mini-tab-open { flex:none; padding:10px 4px 10px 14px; }
+  .mini-tab-open svg { margin-left: var(--space-1); }
+  .mini-tab-open img, .mini-tab-open small { display:none; }
+  .mini-tab-open span { font-size:17px; }
+}
+
+/* phones centre these through older section rules; keep them on the same left edge as their headings */
+@media (max-width:900px){
+  .memory-section .memory-body, .memory-section .memory-body p, .reassure-section .reassure-col, .reassure-section .reassure-col p { text-align:left !important; }
+  .memory-section .memory-body p, .reassure-section .reassure-col p { margin-left:0 !important; }
+  .memory-section .memory-cta, .reassure-section .proof-teaser-link { align-self:flex-start !important; margin-left:0 !important; }
+}
+.reassure-section h2, .reassure-section .reassure-title { text-align:left !important; }
+.reassure-section .reassure-answer { font-style:normal !important; text-align:left !important; }

@@ -1058,7 +1058,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
   tab.innerHTML = `
     <button type="button" class="mini-tab-open">
       <img src="/images/mini-foceni/${MINI.photos[0][0]}-600.webp?v=2" alt="" width="48" height="60">
-      <span><small>Neděle ${when}</small><b>Vánoční <em>mini</em> focení</b></span>
+      <span><b>Vánoční <em>mini</em> focení</b></span>
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
     <button type="button" class="mini-tab-x" aria-label="Skrýt">×</button>`;
@@ -1113,7 +1113,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
 
   // homepage: the offer also sits in the page itself as a quiet strip
   const strip = document.querySelector('.mini-strip');
-  if (strip) { strip.querySelector('.mini-strip-kicker').innerHTML = `Neděle ${when} v&nbsp;Brně`; strip.hidden = false; strip.addEventListener('click', e => { e.preventDefault(); open(); }); }
+  if (strip) { const kicker = strip.querySelector('.mini-strip-kicker'); if (kicker) kicker.innerHTML = `Neděle ${when} v&nbsp;Brně`; strip.hidden = false; strip.addEventListener('click', e => { e.preventDefault(); open(); }); }
 
   // the chosen time and place travel to the contact form in the link
   const go = dlg.querySelector('.mini-go');
