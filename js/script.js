@@ -997,8 +997,10 @@ document.querySelectorAll('[data-row]').forEach(row => {
   };
   const days = MINI.days.filter(d => Date.now() < Date.parse(d.until));
   if (!days.length) return;
-  // "Neděle 6. a 13. 12.", or just the one day that is left
-  const when = days.length > 1 ? `${days.map(d => d.date.split(' ')[0]).join(' a ')} 12.` : days[0].date;
+  // "Neděle 6. a 13. 12.", or just the one day that is left (a fully booked day counts as gone)
+  const bookable = days.filter(d => d.slots.some(s => !d.taken.includes(s)));
+  const named = bookable.length ? bookable : days;
+  const when = named.length > 1 ? `${named.map(d => d.date.split(' ')[0]).join(' a ')} 12.` : named[0].date;
   if (/kontakt|darkovy-poukaz|obchodni-podminky|ochrana-osobnich-udaju|\/en(\.html)?$/.test(location.pathname)) return;
   // Google Ads landing pages stay about what the ad promised
   if (/newborn-foceni-brno|tehotenske-foceni-brno|galerie-rodinna-fotografie|galerie-detsky-portret|galerie-video-pribeh|album-k-vytisteni/.test(location.pathname)) return;
