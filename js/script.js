@@ -903,34 +903,6 @@ document.querySelectorAll('[data-row]').forEach(row => {
   update();
 })();
 
-// ---------- Homepage trust numbers — count up once when they scroll into view (12 let,
-// 900+), and "0 %" counts DOWN from 100, so "no posing" lands as the punchline. The final
-// text is in the HTML, so without JS (or with reduced motion) they simply show as written. ----------
-(() => {
-  const nums = [...document.querySelectorAll('.proof-stats li strong')];
-  if (!nums.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const run = el => {
-    const m = el.textContent.match(/^(\d+)(.*)$/);
-    if (!m) return;
-    const to = +m[1], suffix = m[2], from = to === 0 ? 100 : 0;
-    const start = performance.now(), dur = 1600;
-    const tick = now => {
-      const t = Math.min(1, Math.max(0, (now - start) / dur)), e = 1 - Math.pow(1 - t, 3);
-      el.textContent = Math.round(from + (to - from) * e) + suffix;
-      if (t < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      io.unobserve(entry.target);
-      run(entry.target);
-    });
-  }, { threshold: 0.6 });
-  nums.forEach(el => io.observe(el));
-})();
-
 // ---------- O mně, "Proč právě se mnou?" (mobile): each reason lights up as it scrolls into
 // the lower third of the screen and stays lit — see .why-reasons.is-lighting in style.css ----------
 (() => {

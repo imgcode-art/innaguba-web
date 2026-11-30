@@ -44,7 +44,9 @@ h2 em, h3 em, .closing-title em, .mini-strip-title em, .mini-tab-open em, .mini-
 @media (max-width:760px){
   .mini-tab { left:auto; right: var(--space-3); bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px) + var(--mini-lift, 0px)); }
   .mini-tab-open { flex:none; padding:10px 4px 10px 14px; }
-  .mini-tab-open svg { margin-left: var(--space-1); }
+  .mini-tab-open { padding-right: var(--space-2); }
+  .mini-tab-open svg { display:none; }
+  .mini-tab-x { align-self:center; margin:0 4px 0 0; }
   .mini-tab-open img, .mini-tab-open small { display:none; }
   .mini-tab-open span { font-size:17px; }
 }
