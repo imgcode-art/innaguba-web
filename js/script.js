@@ -985,7 +985,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
   const MINI = {
     days: [
       { date: '6. 12.', until: '2026-12-06T09:00:00+01:00', slots: ['10:40', '13:10'], taken: ['13:10'] },
-      { date: '13. 12.', until: '2026-12-13T09:00:00+01:00', slots: ['9:40', '10:20', '11:00', '13:40', '14:20'], taken: [] },
+      { date: '13. 12.', until: '2026-12-13T09:00:00+01:00', slots: ['10:40', '11:30', '12:20', '13:15', '14:15'], taken: [] },
     ],
     photos: [
       ['mini-vanoce', 'Holčička leží u vánočního stromečku nad knížkou'],
