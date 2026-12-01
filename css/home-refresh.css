@@ -27,3 +27,7 @@ body .proof-photo img, body .proof-photo:not(.proof-photo-now) img, .reassure-vi
   .memory-section .memory-body p, .reassure-section .reassure-col p { margin-left:0 !important; }
   .memory-section .memory-cta, .reassure-section .proof-teaser-link { align-self:flex-start !important; margin-left:0 !important; }
 }
+
+/* the homepage is black & white, so one quiet line under the service cards says the photos come in colour too */
+.work-note { margin-top: var(--space-6); padding-top: var(--space-3); border-top:1px solid var(--line); font-size:15px; color: var(--ink-body); }
+@media (max-width:800px){ .work-note { margin-top: var(--space-5); } }
