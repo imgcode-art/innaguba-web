@@ -14,7 +14,7 @@ header::after { background: var(--line); }
 h2 em, h3 em, .closing-title em, .mini-strip-title em, .mini-tab-open em, .mini-offer h2 em, .rg .card .card-quote em,
 .rg .card .card-service, .refs-google-score, .process-num, .next-step-num, .why-me-card::before, .pb-badge, .pb-note.pb-save,
 .page-header .side, .proof-intro-sub, .reassure-answer, .pgg-line, .story-card-item .story-chapter, .story-media-caption,
-.contact-info-caption, .contact-info-intro, .vcard-meta, .vquote cite span, .closing-punch, .hero-note, .hc-subnote, .cf-optional { font-style:normal !important; }
+.contact-info-caption, .contact-info-intro, .article-body .article-lead, .vcard-meta, .vquote cite span, .closing-punch, .hero-note, .hc-subnote, .cf-optional { font-style:normal !important; }
 
 /* one text-link style: sentence case, underlined; the ceník buttons keep their button look */
 .proof-teaser-link:not(.pb-card .proof-teaser-link), .pg .pcard .pcard-link { font-size:15px; letter-spacing:0; text-transform:none; text-underline-offset:5px; }
@@ -62,3 +62,4 @@ h2 em, h3 em, .closing-title em, .mini-strip-title em, .mini-tab-open em, .mini-
 /* one button style: the ceník "Chci …" buttons are solid like every other main button */
 .pb-card .proof-teaser-link { background: var(--ink) !important; color: var(--paper) !important; border-color: var(--ink) !important; }
 .pb-card .proof-teaser-link:hover { background: transparent !important; color: var(--ink) !important; }
+
