@@ -262,7 +262,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
     const lines = [];
     if (balicek) lines.push(`Mám zájem o balíček ${balicek}.`);
     if (params.has('vizitka')) lines.push('Mám slevu 10 % z vizitky.');
-    // from the mini-focení offer: the chosen time goes into Kdy, the place into Kde
+    // from the mini-focení offer: the chosen time goes into Kdy; mini sessions are only in the studio
     if (params.has('mini')) {
       if (select) select.value = 'Vánoční mini focení';
       const termin = form.querySelector('[name="termin"]');
@@ -271,7 +271,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
       const kdy = den ? `neděle ${den}${cas ? ` v ${cas}` : ''}` : '';
       if (termin && kdy) termin.add(new Option(kdy, kdy.replace('neděle ', ''), true, true), 1);
       const misto = form.querySelector('[name="misto"]');
-      if (misto && [...misto.options].some(o => o.value === params.get('misto'))) misto.value = params.get('misto');
+      if (misto) misto.value = 'v ateliéru';
       lines.push(kdy ? `Chtěli bychom si rezervovat vánoční mini focení na ${kdy.replace('neděle', 'neděli')}.` : 'Chtěli bychom si rezervovat vánoční mini focení.');
     }
     const zprava = form.querySelector('[name="zprava"]');
@@ -1002,16 +1002,12 @@ document.querySelectorAll('[data-row]').forEach(row => {
       <dl class="mini-facts">
         <div><dt>Rozsah</dt><dd>25 minut focení</dd></div>
         <div><dt>V ceně</dt><dd>15 upravených fotografií, každá barevně i&nbsp;černobíle</dd></div>
-        <div><dt>Místo</dt><dd>v&nbsp;ateliéru u&nbsp;stromečku, nebo v&nbsp;přírodě</dd></div>
+        <div><dt>Místo</dt><dd>v&nbsp;ateliéru u&nbsp;stromečku</dd></div>
         <div class="mini-price"><dt>Cena</dt><dd>2 900 <span>Kč</span></dd></div>
       </dl>
       ${openDays.length ? `
       ${days.length > 1 ? `<fieldset class="mini-pick"><legend>Který den?</legend><div class="mini-chips">${dayChips}</div></fieldset>` : ''}
       <fieldset class="mini-pick"><legend>Vyberte si čas</legend><div class="mini-chips mini-slots" style="--n:${openDays[0].slots.length}">${slotChips(openDays[0])}</div></fieldset>
-      <fieldset class="mini-pick"><legend>Kde budeme fotit?</legend><div class="mini-chips">
-        <label><input type="radio" name="mini-misto" value="v ateliéru"><span>U stromečku v ateliéru</span></label>
-        <label><input type="radio" name="mini-misto" value="venku v přírodě"><span>V přírodě</span></label>
-      </div></fieldset>
       <div class="mini-actions">
         <a class="about-cta-btn mini-go" href="/kontakt.html?mini=1&amp;den=${encodeURIComponent(openDays[0].date)}#kontakt">Rezervovat termín</a>
         <button class="mini-later" value="later">Teď ne</button>
@@ -1101,9 +1097,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
     const den = dlg.querySelector('[name="mini-den"]:checked');
     if (den) q.set('den', den.value); else q.set('den', openDays[0].date);
     const cas = dlg.querySelector('[name="mini-cas"]:checked');
-    const misto = dlg.querySelector('[name="mini-misto"]:checked');
     if (cas) q.set('cas', cas.value);
-    if (misto) q.set('misto', misto.value);
     go.href = `/kontakt.html?${q}#kontakt`;
   });
 
