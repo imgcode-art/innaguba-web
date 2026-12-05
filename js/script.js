@@ -1,3 +1,11 @@
+// Mini focení: the Czech weekday of a "19. 12." date in the current year (nominative), and the
+// form after "na" ("na sobotu"), shared by the offer and the contact form
+const miniWeekday = date => {
+  const [d, m] = date.split('.').map(n => parseInt(n, 10));
+  return ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'][new Date(new Date().getFullYear(), m - 1, d).getDay()];
+};
+const MINI_ACC = { 'neděle': 'neděli', 'středa': 'středu', 'sobota': 'sobotu' };
+
 (() => {
   const page = location.pathname.split('/').pop() || 'index.html';
   const galleryPages = ['galerie-rodinna-fotografie.html', 'galerie-detsky-portret.html', 'galerie-video-pribeh.html', 'tehotenske-foceni-brno.html', 'newborn-foceni-brno.html'];
@@ -268,11 +276,12 @@ document.querySelectorAll('[data-row]').forEach(row => {
       const termin = form.querySelector('[name="termin"]');
       const den = params.get('den');
       const cas = params.get('cas');
-      const kdy = den ? `neděle ${den}${cas ? ` v ${cas}` : ''}` : '';
-      if (termin && kdy) termin.add(new Option(kdy, kdy.replace('neděle ', ''), true, true), 1);
+      const wd = den ? miniWeekday(den) : '';
+      const kdy = den ? `${wd} ${den}${cas ? ` v ${cas}` : ''}` : '';
+      if (termin && kdy) termin.add(new Option(kdy, kdy.replace(`${wd} `, ''), true, true), 1);
       const misto = form.querySelector('[name="misto"]');
       if (misto) misto.value = 'v ateliéru';
-      lines.push(kdy ? `Chtěli bychom si rezervovat vánoční mini focení na ${kdy.replace('neděle', 'neděli')}.` : 'Chtěli bychom si rezervovat vánoční mini focení.');
+      lines.push(kdy ? `Chtěli bychom si rezervovat vánoční mini focení na ${kdy.replace(wd, MINI_ACC[wd] || wd)}.` : 'Chtěli bychom si rezervovat vánoční mini focení.');
     }
     const zprava = form.querySelector('[name="zprava"]');
     if (lines.length && zprava && !zprava.value) zprava.value = lines.join(' ') + ' ';
@@ -948,7 +957,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
   });
 })();
 
-// ---------- Mini focení 6. and 13. 12.: never opens on its own (a full-screen offer on arrival hurts
+// ---------- Mini focení 6., 13. and 19. 12.: never opens on its own (a full-screen offer on arrival hurts
 // visitors and Google alike). A small card in the corner appears once the cookie choice is made and
 // the visitor has scrolled a bit; the card, the homepage strip or a shared ?mini link open the offer. Everything about the offer lives in MINI —
 // each day lists its own times; mark a slot as taken by adding it to that day's `taken`; each day drops out on its morning and
@@ -958,6 +967,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
     days: [
       { date: '6. 12.', until: '2026-12-06T09:00:00+01:00', slots: ['10:40', '13:10'], taken: ['10:40', '13:10'] },
       { date: '13. 12.', until: '2026-12-13T09:00:00+01:00', slots: ['10:40', '11:30', '12:20', '13:15', '14:15'], taken: ['10:40', '13:15'] },
+      { date: '19. 12.', until: '2026-12-19T09:00:00+01:00', slots: ['10:40', '11:30', '12:20', '13:15', '14:15'], taken: [] },
     ],
     photos: [
       ['mini-vanoce', 'Holčička leží u vánočního stromečku nad knížkou'],
@@ -969,8 +979,13 @@ document.querySelectorAll('[data-row]').forEach(row => {
   };
   const days = MINI.days.filter(d => Date.now() < Date.parse(d.until));
   if (!days.length) return;
-  // "Neděle 6. a 13. 12.", or just the one day that is left
-  const when = days.length > 1 ? `${days.map(d => d.date.split(' ')[0]).join(' a ')} 12.` : days[0].date;
+  // the weekday comes from the date itself (19. 12. is a Saturday): "Neděle 6. a 13. 12." when all
+  // the days left share one, "6., 13. a 19. 12." when they don't, or just the one day that is left
+  const weekday = d => miniWeekday(d.date);
+  const nums = days.map(d => d.date.split(' ')[0]);
+  const list = nums.length > 1 ? `${nums.slice(0, -1).join(', ')} a ${nums[nums.length - 1]} 12.` : days[0].date;
+  const sameDay = days.every(d => weekday(d) === weekday(days[0]));
+  const when = sameDay ? `${weekday(days[0])[0].toUpperCase()}${weekday(days[0]).slice(1)} ${list}` : list;
   if (/kontakt|darkovy-poukaz|obchodni-podminky|ochrana-osobnich-udaju|\/en(\.html)?$/.test(location.pathname)) return;
   // Google Ads landing pages stay about what the ad promised
   if (/newborn-foceni-brno|tehotenske-foceni-brno|galerie-rodinna-fotografie|galerie-detsky-portret|galerie-video-pribeh|album-k-vytisteni/.test(location.pathname)) return;
@@ -984,9 +999,10 @@ document.querySelectorAll('[data-row]').forEach(row => {
     const off = day.taken.includes(s);
     return `<label><input type="radio" name="mini-cas" value="${s}"${off ? ' disabled' : ''}><span${off ? ' aria-label="' + s + ', obsazeno"' : ''}>${s}</span></label>`;
   }).join('');
+  const dayLabel = d => `${weekday(d)[0].toUpperCase()}${weekday(d).slice(1)} ${d.date}`;
   const dayChips = days.map(d => {
     const full = !openDays.includes(d);
-    return `<label><input type="radio" name="mini-den" value="${d.date}"${full ? ' disabled' : d === openDays[0] ? ' checked' : ''}><span${full ? ` aria-label="Neděle ${d.date}, obsazeno"` : ''}>Neděle ${d.date}${full ? ' <small>obsazeno</small>' : ''}</span></label>`;
+    return `<label><input type="radio" name="mini-den" value="${d.date}"${full ? ' disabled' : d === openDays[0] ? ' checked' : ''}><span${full ? ` aria-label="${dayLabel(d)}, obsazeno"` : ''}>${dayLabel(d)}${full ? ' <small>obsazeno</small>' : ''}</span></label>`;
   }).join('');
 
   const dlg = document.createElement('dialog');
@@ -996,7 +1012,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
     <div class="mini-photos" aria-hidden="true"></div>
     <form class="mini-body" method="dialog" tabindex="-1" autofocus>
       <button class="mini-close" value="later" aria-label="Zavřít nabídku">×</button>
-      <p class="mini-kicker">Neděle ${when} v&nbsp;Brně</p>
+      <p class="mini-kicker">${when} v&nbsp;Brně</p>
       <h2 id="mini-title">Vánoční <em>mini</em> focení</h2>
       <p class="mini-lead">Krátké, přirozené a&nbsp;bez stresu. Rodinné fotky, které dáte babičkám pod stromeček nebo pošlete v&nbsp;přání, i&nbsp;když na velké focení teď není čas.</p>
       <dl class="mini-facts">
@@ -1081,7 +1097,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
 
   // homepage: the offer also sits in the page itself as a quiet strip
   const strip = document.querySelector('.mini-strip');
-  if (strip) { const kicker = strip.querySelector('.mini-strip-kicker'); if (kicker) kicker.innerHTML = `Neděle ${when} v&nbsp;Brně`; strip.hidden = false; strip.addEventListener('click', e => { e.preventDefault(); open(); }); }
+  if (strip) { const kicker = strip.querySelector('.mini-strip-kicker'); if (kicker) kicker.innerHTML = `${when} v&nbsp;Brně`; strip.hidden = false; strip.addEventListener('click', e => { e.preventDefault(); open(); }); }
 
   // the chosen time and place travel to the contact form in the link
   const go = dlg.querySelector('.mini-go');

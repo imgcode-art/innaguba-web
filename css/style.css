@@ -3070,6 +3070,8 @@
   .mini-price dd span { font-family: var(--sans); font-weight:400; font-size:18px; letter-spacing:0.02em; }
   .mini-pick { border:0; margin: var(--space-4) 0 0; padding:0; min-width:0; }
   .mini-pick + .mini-pick { margin-top: var(--space-3); }
+  /* room for the fade above the sticky button, so it never sits over the bottom edge of the time chips */
+  .mini-pick:last-of-type { margin-bottom: 28px; }
   .mini-pick legend { padding:0; margin-bottom: var(--space-2); font-size:14px; color: var(--ink-body); }
   /* chips fill the column edge to edge, on the same width as the rules above */
   .mini-chips { display:grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: var(--space-1); }
