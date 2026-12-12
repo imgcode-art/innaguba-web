@@ -967,7 +967,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
     days: [
       { date: '6. 12.', until: '2026-12-06T09:00:00+01:00', slots: ['10:40', '13:10'], taken: ['10:40', '13:10'] },
       { date: '13. 12.', until: '2026-12-13T09:00:00+01:00', slots: ['10:40', '11:30', '12:20', '13:15', '14:15'], taken: ['10:40', '11:30', '13:15', '14:15'] },
-      { date: '19. 12.', until: '2026-12-19T09:00:00+01:00', slots: ['10:40', '11:30', '12:20', '13:15', '14:15'], taken: ['11:30'] },
+      { date: '19. 12.', until: '2026-12-19T09:00:00+01:00', slots: ['11:30', '12:20', '13:15'], taken: ['11:30'] },
     ],
     photos: [
       ['mini-vanoce', 'Holčička leží u vánočního stromečku nad knížkou'],
@@ -1017,7 +1017,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
       <p class="mini-lead">Krátké, přirozené a&nbsp;bez stresu. Rodinné fotky, které dáte babičkám pod stromeček nebo pošlete v&nbsp;přání, i&nbsp;když na velké focení teď není čas.</p>
       <dl class="mini-facts">
         <div><dt>Rozsah</dt><dd>25 minut focení</dd></div>
-        <div><dt>V ceně</dt><dd>15 upravených fotografií, každá barevně i&nbsp;černobíle</dd></div>
+        <div><dt>V ceně</dt><dd>15 upravených fotografií</dd></div>
         <div><dt>Místo</dt><dd>v&nbsp;ateliéru u&nbsp;stromečku</dd></div>
         <div class="mini-price"><dt>Cena</dt><dd>2 900 <span>Kč</span></dd></div>
       </dl>
