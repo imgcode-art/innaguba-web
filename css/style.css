@@ -2330,10 +2330,6 @@
     font-family: var(--serif);
     font-weight: 400;
   }
-  .hc-eyebrow em {
-    font-style: italic;
-    font-weight: 500;
-  }
   /* .page-header h1 and .about-intro h1 both match a selector in the shared block above
      too (.section-label h1 / .about-intro h1 itself) — same specificity, so its
      font-weight:400 was winning here by sitting later in the file and silently
