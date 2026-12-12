@@ -375,6 +375,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
     const hintFor = f => {
       if (f.name === 'jmeno') return 'Napište mi prosím, jak vám mám říkat.';
       if (f.name === 'email') return f.value.trim() ? 'Tenhle e-mail vypadá neúplně, mrkněte na něj prosím.' : 'Na jaký e-mail vám mám odpovědět?';
+      if (f.name === 'telefon') return f.value.trim() ? 'Tohle číslo vypadá neúplně, mrkněte na něj prosím.' : 'Na jaké číslo vám můžu zavolat?';
       return 'Doplňte prosím.';
     };
     const clearHint = f => {
@@ -412,6 +413,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
 
       const name = form.querySelector('[name="jmeno"]').value.trim();
       const email = form.querySelector('[name="email"]').value.trim();
+      const telefon = form.querySelector('[name="telefon"]')?.value.trim();
       const message = form.querySelector('[name="zprava"]').value.trim();
       const sluzba = form.querySelector('[name="sluzba"]')?.value;
       const termin = form.querySelector('[name="termin"]')?.value;
@@ -432,6 +434,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
             subject: `${form.dataset.subject || 'Zpráva z webu'} od ${name}`,
             jmeno: name,
             email,
+            ...(telefon ? { telefon } : {}),
             'o co má zájem': sluzba || '',
             'kdy chce fotit': termin || '',
             'kde chce fotit': misto || '',
@@ -966,7 +969,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
   const MINI = {
     days: [
       { date: '6. 12.', until: '2026-12-06T09:00:00+01:00', slots: ['10:40', '13:10'], taken: ['10:40', '13:10'] },
-      { date: '13. 12.', until: '2026-12-13T09:00:00+01:00', slots: ['10:40', '11:30', '12:20', '13:15', '14:15'], taken: ['10:40', '11:30', '13:15', '14:15'] },
+      { date: '13. 12.', until: '2026-12-13T09:00:00+01:00', slots: ['10:40', '11:30', '13:15', '14:15'], taken: ['10:40', '11:30', '13:15', '14:15'] },
       { date: '19. 12.', until: '2026-12-19T09:00:00+01:00', slots: ['11:30', '12:20', '13:15'], taken: ['11:30'] },
     ],
     photos: [
