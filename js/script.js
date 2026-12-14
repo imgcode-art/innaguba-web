@@ -973,11 +973,10 @@ document.querySelectorAll('[data-row]').forEach(row => {
       { date: '19. 12.', until: '2026-12-19T09:00:00+01:00', slots: ['11:30', '12:20', '13:15'], taken: ['11:30'] },
     ],
     photos: [
-      ['mini-vanoce', 'Holčička leží u vánočního stromečku nad knížkou'],
-      ['mini-pusinky', 'Maminka a tatínek dávají miminku pusu na hlavu'],
-      ['mini-nozicky', 'Maminka se sklání nad nožičkami miminka'],
-      ['mini-rodina', 'Rodiče se smějí s dcerou, která jim leží v náručí'],
-      ['mini-polibek', 'Rodiče se líbají a mezi nimi vykukují nožičky miminka'],
+      ['mini-rodina-strom', 'Rodiče se dvěma dcerkami v bordových šatech u vánočního stromečku'],
+      ['mini-tehotenske', 'Těhotná maminka v bílém svetru sedí na pohovce a drží si bříško'],
+      ['mini-miminko', 'Miminko v červeném sedí na stoličce u stromečku a drží vánoční tamburínu'],
+      ['mini-ultrazvuk', 'Nastávající rodiče se opírají čely a drží snímek z ultrazvuku'],
     ],
   };
   const days = MINI.days.filter(d => Date.now() < Date.parse(d.until));
