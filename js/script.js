@@ -1043,7 +1043,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
   tab.hidden = true;
   tab.innerHTML = `
     <button type="button" class="mini-tab-open">
-      <img src="/images/mini-foceni/${MINI.photos[0][0]}-600.webp?v=2" alt="" width="48" height="60">
+      <img src="/images/mini-foceni/${MINI.photos[0][0]}-600.webp?v=4" alt="" width="48" height="60">
       <span><b>Vánoční <em>mini</em> focení</b></span>
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
@@ -1065,7 +1065,7 @@ document.querySelectorAll('[data-row]').forEach(row => {
     const img = document.createElement('img');
     img.alt = alt;
     img.sizes = '(max-width:760px) 100vw, 420px';
-    img.dataset.srcset = `/images/mini-foceni/${f}-600.webp?v=3 600w, /images/mini-foceni/${f}-1000.webp?v=3 1000w`;
+    img.dataset.srcset = `/images/mini-foceni/${f}-600.webp?v=4 600w, /images/mini-foceni/${f}-1000.webp?v=4 1000w`;
     if (i === 0) { img.srcset = img.dataset.srcset; img.className = 'is-on'; }
     box.appendChild(img);
     return img;
