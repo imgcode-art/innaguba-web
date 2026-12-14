@@ -1914,7 +1914,7 @@
   .vfeature-desc { font-size: var(--fs-body); line-height:1.65; color: var(--ink-body); max-width:40ch; margin-bottom: var(--space-3); }
   .vfeature-play { margin-top: var(--space-3); }
   .vcard-title { font-family: var(--serif); font-weight:400; font-size: clamp(21px, 1.7vw, 26px); line-height:1.2; color: var(--ink-heading); margin-top: var(--space-2); }
-  .vcard-meta { font-family: var(--serif); font-style:italic; font-size:17px; font-variant-numeric: lining-nums; color: rgba(17,17,17,0.6); margin-top:2px; }
+  .vcard-meta { font-family: var(--sans); font-size:12px; font-weight:400; letter-spacing:0.16em; text-transform:uppercase; line-height:1.5; color: var(--ink-body); margin-top:6px; }
   .vquote { margin: var(--space-9) auto; max-width:760px; text-align:center; }
   .vfeature + .vgg { margin-top: var(--space-9); }
   .vquote p { font-family: var(--serif); font-size: clamp(28px, 2.8vw, 42px); line-height:1.25; color: var(--ink-heading); text-wrap:balance; }
