@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="images/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=4">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<title>Komerční práce | Inna Guba</title>
+<meta name="description" content="Ukázky focení a krátkých videí pro firmy a značky: Sonnentor a Květinová farma v Javorové aleji, Loukal, Supreme Dental.">
+<link rel="preload" href="fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=833">
+<link rel="stylesheet" href="css/site-refresh.css?v=11">
+<link rel="stylesheet" href="css/home-theme.css?v=56">
+<style>
+/* pro-znacky.html: editorial client index + project headers */
+/* whole page dark: same tokens .dark-panel uses (home-theme.css), so header, links and buttons follow */
+body.bz-dark { --paper:#111111; --ink:#F5F3EF; --ink-heading:#F5F3EF; --ink-subheading:#F5F3EF; --ink-body:rgba(245,243,239,0.72); --line:rgba(245,243,239,0.16); background:var(--paper); color:var(--ink); }
+body.bz-dark header { background:var(--paper); border-bottom-color:var(--line); }
+body.bz-dark .home-logo, body.bz-dark .nav-links a, body.bz-dark .nav-parent { color:var(--ink); }
+body.bz-dark .nav-toggle span { background:var(--ink); }
+
+/* one label style for the whole page */
+.bz-label, .bz-tags li { font-family: var(--sans); font-size:12px; font-weight:400; text-transform:uppercase; letter-spacing:.16em; color: var(--ink-body); }
+.bz-project { padding-top: var(--space-10); padding-bottom: 0; }
+.bz-head { align-items:start; margin-bottom: var(--space-6); padding-bottom: var(--space-5); border-bottom:1px solid var(--line); }
+.bz-name { font-family: var(--serif); font-weight:500; font-size: clamp(40px, 5vw, 76px); line-height:1; letter-spacing:-.02em; color: var(--ink-heading); margin:-.16em 0 0; text-wrap:balance; }
+.bz-desc .bz-kicker { font-size:12px; line-height:1.5; max-width:none; margin:0 0 var(--space-3); color: var(--ink); }
+.bz-desc p { font-size: var(--fs-body); line-height:1.7; color: var(--ink-body); margin:0; max-width:52ch; }
+.bz-figure { margin: var(--space-6) 0 0; }
+.bz-figure img { display:block; width:100%; height:auto; }
+.bz-figure figcaption { margin-top: var(--space-3); }
+/* cover: full-bleed photo, headline inside the image */
+.bz-cover { position:relative; width:100vw; margin-left:calc(50% - 50vw); height: min(86vh, 920px); min-height:520px; overflow:hidden; }
+.bz-cover-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+.bz-cover-scrim { position:absolute; inset:0; background: linear-gradient(180deg, rgba(17,17,17,0) 45%, rgba(17,17,17,.55) 100%), linear-gradient(90deg, rgba(17,17,17,0) 45%, rgba(17,17,17,.6) 100%); }
+.bz-cover-inner { position:absolute; left: var(--space-5); right: var(--space-5); bottom:0; padding: 0 0 var(--space-8); }
+/* one grid for the whole page: text column always starts at the same line */
+.bz-grid, .bz-head { display:grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-8); }
+.bz-grid { align-items:end; }
+/* cover text block starts on the same line as "Supreme Dental" in the strip below (3rd column + its padding) */
+.bz-cover .bz-grid { grid-template-columns: repeat(3, 1fr); gap:0; }
+.bz-cover .bz-cover-title, .bz-cover .bz-cover-text { grid-column:3; max-width:none; padding-left: var(--space-4); }
+.bz-cover-title { grid-column:2; margin:0 0 var(--space-4); font-family: var(--serif); font-weight:500; font-size: clamp(40px, 4.6vw, 76px); line-height:.95; letter-spacing:-.025em; color:#FFFFFF; text-shadow: 0 2px 24px rgba(0,0,0,.35); text-wrap:balance; }
+.bz-cover-text { grid-column:2; margin:0; max-width:42ch; font-size: clamp(17px, 1.3vw, 19px); line-height:1.6; font-weight:400; color:#FFFFFF; text-shadow: 0 1px 14px rgba(0,0,0,.55); text-wrap:balance; }
+/* proof strip: three facts, readable in three seconds */
+.bz-proof { display:grid; grid-template-columns: repeat(3, 1fr); border-bottom:1px solid var(--line); }
+.bz-proof a { display:block; padding: var(--space-5) var(--space-4) var(--space-5) 0; color: var(--ink); text-decoration:none; }
+.bz-proof a + a { padding-left: var(--space-4); border-left:1px solid var(--line); }
+.bz-proof-name { display:block; font-family: var(--serif); font-weight:500; font-size: clamp(26px, 2.2vw, 34px); line-height:1.1; transition: opacity .2s ease; }
+.bz-proof-fact { display:block; margin-top: var(--space-1); color: var(--ink-body); }
+.bz-proof a:hover .bz-proof-name { opacity:.7; }
+.bz-figure-top { margin:0 0 var(--space-8); }
+/* contact: same two-column head as the client sections, no bottom rule */
+.bz-contact { padding-bottom: var(--space-10); }
+.bz-contact .bz-head { border-bottom:0; margin-bottom:0; padding-bottom:0; }
+.bz-contact .bz-name { font-size: clamp(40px, 5vw, 76px); line-height:1.05; }
+.bz-contact .contact-info-list { margin-top:0; }
+.bz-under { margin: var(--space-3) 0 0; color: var(--ink); }
+.bz-tags { list-style:none; display:flex; flex-wrap:wrap; gap: var(--space-1) var(--space-3); margin: var(--space-4) 0 0; padding:0; }
+.bz-tags li { color: var(--ink); }
+.bz-tags li + li::before { content:"·"; margin-right: var(--space-3); color: var(--ink-body); }
+@media (max-width:800px){
+          .bz-cover { height: 78vh; min-height:460px; }
+  .bz-cover-inner { left: var(--space-3); right: var(--space-3); padding: 0 0 var(--space-6); }
+  .bz-grid { grid-template-columns:1fr; gap: var(--space-3); text-align:center; }
+  .bz-cover .bz-grid { grid-template-columns:1fr; }
+  .bz-cover .bz-cover-title, .bz-cover .bz-cover-text { grid-column:1; padding-left:0; }
+  .bz-cover-title, .bz-cover-text { grid-column:1; }
+  .bz-cover-title { margin-bottom: var(--space-2); }
+  .bz-cover-text { margin:0 auto; }
+  .bz-proof { grid-template-columns:1fr; text-align:center; }
+  .bz-proof a, .bz-proof a + a { padding: var(--space-3) 0; border-left:0; }
+  .bz-proof a + a { border-top:1px solid var(--line); }
+  .bz-project { padding-top: var(--space-8); }
+  .bz-head { grid-template-columns: 1fr; gap: var(--space-4); text-align:center; margin-bottom: var(--space-5); }
+  .bz-desc p { margin:0 auto; }
+  .bz-tags { justify-content:center; }
+}
+</style>
+</head>
+<body class="bz-dark">
+
+<header>
+  <div class="nav wrap">
+    <a href="index.html" class="home-logo">Inna <span class="home-logo-surname">Guba</span></a>
+    <div class="nav-links">
+      <div class="nav-item has-sub">
+        <a href="portfolio.html" class="nav-parent" aria-haspopup="true">Galerie</a>
+        <div class="nav-sub">
+          <a href="tehotenske-foceni-brno.html">Těhotenské focení</a>
+          <a href="newborn-foceni-brno.html">Newborn focení</a>
+          <a href="galerie-rodinna-fotografie.html">Rodinné focení</a>
+          <a href="galerie-detsky-portret.html">Dětský portrét</a>
+          <a href="galerie-video-pribeh.html">Rodinné video</a>
+        </div>
+      </div>
+      <a href="o-mne.html">O&nbsp;mně</a>
+      <a href="cenik.html">Ceník</a>
+      <a href="kontakt.html">Kontakt</a>
+      <a href="tel:+420774547333" class="nav-call">+420 774 547 333</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="bz-cover">
+  <img class="bz-cover-img" src="images/pro-znacky/farm-cover-800.webp" srcset="images/pro-znacky/farm-cover-800.webp 800w, images/pro-znacky/farm-cover.webp 2000w" sizes="100vw" width="2000" height="1333" alt="Paní z týmu farmy se usmívá nad čerstvými jiřinami v dílně, vedle pomáhá holčička" fetchpriority="high">
+  <div class="bz-cover-scrim"></div>
+  <div class="bz-cover-inner wrap">
+    <div class="bz-grid">
+      <h1 class="bz-cover-title">Lidé, řemeslo a&nbsp;příběh</h1>
+      <p class="bz-cover-text">Za každým šálkem čaje, za&nbsp;každými šaty i&nbsp;za&nbsp;každým ošetřením stojí konkrétní člověk. Fotím ho tak, aby mu vaši zákazníci uvěřili dřív, než si cokoli koupí.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bz-proof wrap" aria-label="Klienti">
+  <a href="#sonnentor"><span class="bz-proof-name">Sonnentor</span><span class="bz-proof-fact">Fotky v&nbsp;kampaních, na bannerech a&nbsp;v&nbsp;časopise</span></a>
+  <a href="#loukal"><span class="bz-proof-name">Loukal</span><span class="bz-proof-fact">Opakovaná spolupráce, fotky i&nbsp;videa</span></a>
+  <a href="#supreme-dental"><span class="bz-proof-name">Supreme Dental</span><span class="bz-proof-fact">Portréty týmu a&nbsp;skutečné ošetření</span></a>
+</section>
+
+<section class="bz-project wrap" id="sonnentor">
+  <div class="bz-head" data-reveal>
+    <div class="bz-title">
+      <h2 class="bz-name">Sonnentor</h2>
+      <p class="bz-label bz-under">Květinová farma v&nbsp;Javorové aleji, Pelhřimov</p>
+    </div>
+    <div class="bz-desc">
+      <p>Fotky a&nbsp;videa z&nbsp;rodinné farmy, která pěstuje květy do čajů Sonnentor. Značka je použila na bannery, v&nbsp;reklamních kampaních i&nbsp;ve svém časopise. Po roce jsem se na farmu vrátila znovu.</p>
+      <ul class="bz-tags"><li>Fotografie</li><li>Krátká videa</li><li>Portréty týmu</li></ul>
+    </div>
+  </div>
+  <div class="photo-gallery"><div class="pgg-series">
+    <figure class="bz-figure bz-figure-top"><img src="images/pro-znacky/farm-sonnentor-magazine-800.webp" srcset="images/pro-znacky/farm-sonnentor-magazine-800.webp 800w, images/pro-znacky/farm-sonnentor-magazine.webp 2000w" sizes="(min-width:1400px) 1400px, 100vw" width="2000" height="1227" alt="Dvoustrana v časopise Sonnentor o farmě s portrétem paní Hany s kyticí" loading="lazy" decoding="async"><figcaption class="bz-label">Moje fotografie v&nbsp;zákaznickém časopise Sonnentor</figcaption></figure>
+    <div class="pgg pgg-trio"><div class="pgg-item"><img src="images/pro-znacky/farm-dsc08389-800.webp" srcset="images/pro-znacky/farm-dsc08389-800.webp 800w, images/pro-znacky/farm-dsc08389.webp 1600w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:900px) 50vw, 460px" width="1067" height="1600" alt="Paní Hana Neckářová se synem ve skleníku plném květin" loading="lazy" decoding="async"></div><div class="pgg-item"><img src="images/pro-znacky/farm-dsc07691-800.webp" srcset="images/pro-znacky/farm-dsc07691-800.webp 800w, images/pro-znacky/farm-dsc07691.webp 1600w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:900px) 50vw, 460px" width="1067" height="1600" alt="Svazky bylin se suší pod střechou dílny" loading="lazy" decoding="async"></div><div class="pgg-item"><img src="images/pro-znacky/farm-dsc07878-800.webp" srcset="images/pro-znacky/farm-dsc07878-800.webp 800w, images/pro-znacky/farm-dsc07878.webp 1600w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:900px) 50vw, 460px" width="1067" height="1600" alt="Žena s holčičkou nalévají čaj, který zrůžověl" loading="lazy" decoding="async"></div></div>
+    <div class="pgg pgg-duo"><div class="pgg-item"><img src="images/pro-znacky/farm-dsc07817-800.webp" srcset="images/pro-znacky/farm-dsc07817-800.webp 800w, images/pro-znacky/farm-dsc07817.webp 1600w" sizes="(max-width:560px) calc(100vw - 32px), 50vw" width="1600" height="1067" alt="Holčička sype sušené modré květy do sklenice s čajem" loading="lazy" decoding="async"></div><div class="pgg-item"><img src="images/pro-znacky/farm-dsc08321-800.webp" srcset="images/pro-znacky/farm-dsc08321-800.webp 800w, images/pro-znacky/farm-dsc08321.webp 1600w" sizes="(max-width:560px) calc(100vw - 32px), 50vw" width="1600" height="1067" alt="Celý tým farmy pohromadě v dílně s květinami" loading="lazy" decoding="async"></div></div>
+  </div></div>
+</section>
+<section class="bz-project wrap" id="loukal">
+  <div class="bz-head" data-reveal>
+    <div class="bz-title">
+      <h2 class="bz-name">Loukal</h2>
+      <p class="bz-label bz-under">Udržitelná dámská móda</p>
+    </div>
+    <div class="bz-desc">
+      <p>Kolekce návrhářky Anastázie Jegorové, šité na zakázku v&nbsp;Česku. Fotím je v&nbsp;bytě i&nbsp;v&nbsp;ulicích a&nbsp;točím k&nbsp;nim krátká videa pro sociální sítě. Anastázie se ke mně vrací s&nbsp;dalšími kolekcemi.</p>
+      <ul class="bz-tags"><li>Fotografie kolekcí</li><li>Videa pro sociální sítě</li></ul>
+    </div>
+  </div>
+  <div class="photo-gallery">
+    <div class="pgg-series">
+      <div class="pgg">
+        <div class="pgg-item pgg-feature"><img src="images/pro-znacky/loukal-cover-800.webp" srcset="images/pro-znacky/loukal-cover-800.webp 800w, images/pro-znacky/loukal-cover.webp 2000w" sizes="(min-width:1400px) 1400px, 100vw" width="2000" height="1333" alt="Dvě ženy se spolu smějí na bílé pohovce v teplém odpoledním světle" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="pgg pgg-trio">
+        <div class="pgg-item"><img src="images/pro-znacky/loukal-dsc02457-800.webp" srcset="images/pro-znacky/loukal-dsc02457-800.webp 800w, images/pro-znacky/loukal-dsc02457.webp 1600w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:900px) 50vw, 460px" width="1067" height="1600" alt="Anastázie Jegorová, zakladatelka značky Loukal, v šalvějových šatech s kyticí" loading="lazy" decoding="async"></div>
+        <div class="pgg-item"><img src="images/pro-znacky/loukal-dsc02036-800.webp" srcset="images/pro-znacky/loukal-dsc02036-800.webp 800w, images/pro-znacky/loukal-dsc02036.webp 1600w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:900px) 50vw, 460px" width="1067" height="1600" alt="Žena v rezavém saku se dívá dolů, nasvícená oknem" loading="lazy" decoding="async"></div>
+        <div class="pgg-item"><img src="images/pro-znacky/loukal-dsc02042-800.webp" srcset="images/pro-znacky/loukal-dsc02042-800.webp 800w, images/pro-znacky/loukal-dsc02042.webp 1600w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:900px) 50vw, 460px" width="1067" height="1600" alt="Detail rukou, které zapínají dřevěný knoflík saka" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="pgg">
+        <div class="pgg-item pgg-feature"><video src="videos/pro-znacky-loukal.mp4" poster="images/pro-znacky/loukal-video-poster.webp" width="1280" height="720" style="width:100%;height:auto;display:block" muted loop playsinline preload="none" data-lazy-autoplay aria-label="Krátké video: žena v béžovém tričku se usmívá před barevnou malbou na zdi"></video></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bz-project wrap" id="supreme-dental">
+  <div class="bz-head" data-reveal>
+    <div class="bz-title">
+      <h2 class="bz-name">Supreme Dental</h2>
+      <p class="bz-label bz-under">Zubní klinika v&nbsp;Brně</p>
+    </div>
+    <div class="bz-desc">
+      <p>Klinika chtěla, aby ji pacienti poznali dřív, než usednou do křesla. Fotila jsem skutečné ošetření pod mikroskopem i&nbsp;portréty týmu bez roušek.</p>
+      <ul class="bz-tags"><li>Brand fotografie</li><li>Portréty týmu</li></ul>
+    </div>
+  </div>
+  <div class="photo-gallery">
+    <div class="pgg-series">
+      <div class="pgg">
+        <div class="pgg-item pgg-feature"><img src="images/pro-znacky/supreme-cover-800.webp" srcset="images/pro-znacky/supreme-cover-800.webp 800w, images/pro-znacky/supreme-cover.webp 2000w" sizes="(min-width:1400px) 1400px, 100vw" width="2000" height="1333" alt="Dva lékaři v bílých pláštích ošetřují pacienta, v popředí zubní mikroskop" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="pgg pgg-trio">
+        <div class="pgg-item"><img src="images/pro-znacky/supreme-dsc05474-800.webp" srcset="images/pro-znacky/supreme-dsc05474-800.webp 800w, images/pro-znacky/supreme-dsc05474.webp 1600w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:900px) 50vw, 460px" width="1067" height="1600" alt="Lékařka u mikroskopu se nad rouškou usmívá očima do objektivu" loading="lazy" decoding="async"></div>
+        <div class="pgg-item"><img src="images/pro-znacky/supreme-dsc05718-800.webp" srcset="images/pro-znacky/supreme-dsc05718-800.webp 800w, images/pro-znacky/supreme-dsc05718.webp 1600w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:900px) 50vw, 460px" width="1067" height="1600" alt="Majitelé kliniky, lékař a lékařka, se usmívají vedle sebe" loading="lazy" decoding="async"></div>
+        <div class="pgg-item"><img src="images/pro-znacky/supreme-dsc05402-800.webp" srcset="images/pro-znacky/supreme-dsc05402-800.webp 800w, images/pro-znacky/supreme-dsc05402.webp 1600w" sizes="(max-width:560px) calc(100vw - 32px), (max-width:900px) 50vw, 460px" width="1067" height="1600" alt="Lékař s asistentkou při ošetření, orámovaní vybavením ordinace" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bz-project bz-contact wrap" id="kontakt" data-reveal>
+  <div class="bz-head">
+    <div class="bz-title">
+      <h2 class="bz-name">Pojďme ukázat, kdo stojí za vaší prací</h2>
+    </div>
+    <div class="bz-desc">
+      <dl class="contact-info-list">
+        <div class="contact-info-item">
+          <dt>Telefon</dt>
+          <dd><a href="tel:+420774547333">+420 774 547 333</a></dd>
+        </div>
+        <div class="contact-info-item">
+          <dt>E-mail</dt>
+          <dd><a href="mailto:innaguba@seznam.cz">innaguba@seznam.cz</a></dd>
+        </div>
+        <div class="contact-info-item">
+          <dt>Ateliér</dt>
+          <dd><a href="https://www.google.com/maps/search/?api=1&query=Pellicova+640%2F19%2C+602+00+Brno" target="_blank" rel="noopener">Pellicova 640/19, 602&nbsp;00 Brno</a></dd>
+        </div>
+        <div class="contact-info-item">
+          <dt>Životopis</dt>
+          <dd><a href="docs/inna-machac-guba-zivotopis.pdf" target="_blank" rel="noopener">Stáhnout PDF</a></dd>
+        </div>
+      </dl>
+      <div class="contact-info-actions">
+        <a href="mailto:innaguba@seznam.cz" class="about-cta-btn contact-info-cta">Napište mi</a>
+        <a href="tel:+420774547333" class="proof-teaser-link contact-info-call">nebo zavolejte</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing-footer wrap dark-panel">
+  <div class="footer-cols">
+    <a href="index.html" class="footer-logo" aria-label="Inna Guba – srdce za objektivem, úvodní stránka">
+      <span class="footer-logo-mark">
+        <svg class="footer-logo-ring" viewBox="0 0 200 200" aria-hidden="true"><g text-anchor="middle"><text x="100" y="20" transform="rotate(0.0 100 100)">S</text><text x="100" y="20" transform="rotate(8.182 100 100)">R</text><text x="100" y="20" transform="rotate(16.364 100 100)">D</text><text x="100" y="20" transform="rotate(24.545 100 100)">C</text><text x="100" y="20" transform="rotate(32.727 100 100)">E</text><text x="100" y="20" transform="rotate(49.091 100 100)">Z</text><text x="100" y="20" transform="rotate(57.273 100 100)">A</text><text x="100" y="20" transform="rotate(73.636 100 100)">O</text><text x="100" y="20" transform="rotate(81.818 100 100)">B</text><text x="100" y="20" transform="rotate(90.0 100 100)">J</text><text x="100" y="20" transform="rotate(98.182 100 100)">E</text><text x="100" y="20" transform="rotate(106.364 100 100)">K</text><text x="100" y="20" transform="rotate(114.545 100 100)">T</text><text x="100" y="20" transform="rotate(122.727 100 100)">I</text><text x="100" y="20" transform="rotate(130.909 100 100)">V</text><text x="100" y="20" transform="rotate(139.091 100 100)">E</text><text x="100" y="20" transform="rotate(147.273 100 100)">M</text><text x="100" y="20" transform="rotate(163.636 100 100)">•</text><text x="100" y="20" transform="rotate(180.0 100 100)">S</text><text x="100" y="20" transform="rotate(188.182 100 100)">R</text><text x="100" y="20" transform="rotate(196.364 100 100)">D</text><text x="100" y="20" transform="rotate(204.545 100 100)">C</text><text x="100" y="20" transform="rotate(212.727 100 100)">E</text><text x="100" y="20" transform="rotate(229.091 100 100)">Z</text><text x="100" y="20" transform="rotate(237.273 100 100)">A</text><text x="100" y="20" transform="rotate(253.636 100 100)">O</text><text x="100" y="20" transform="rotate(261.818 100 100)">B</text><text x="100" y="20" transform="rotate(270.0 100 100)">J</text><text x="100" y="20" transform="rotate(278.182 100 100)">E</text><text x="100" y="20" transform="rotate(286.364 100 100)">K</text><text x="100" y="20" transform="rotate(294.545 100 100)">T</text><text x="100" y="20" transform="rotate(302.727 100 100)">I</text><text x="100" y="20" transform="rotate(310.909 100 100)">V</text><text x="100" y="20" transform="rotate(319.091 100 100)">E</text><text x="100" y="20" transform="rotate(327.273 100 100)">M</text><text x="100" y="20" transform="rotate(343.636 100 100)">•</text></g></svg>
+        <svg class="footer-logo-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5S2 14.2 2 7.4A4.9 4.9 0 0 1 12 5a4.9 4.9 0 0 1 10 2.4c0 6.8-10 13.1-10 13.1Z"/></svg>
+      </span>
+    </a>
+    <div class="footer-col-group">
+      <div class="footer-col">
+        <h5>Stránky</h5>
+        <a href="portfolio.html">Galerie</a>
+        <a href="o-mne.html">O&nbsp;mně</a>
+        <a href="cenik.html">Ceník</a>
+        <a href="kontakt.html">Kontakt</a>
+        <a href="en.html" hreflang="en" lang="en">In English</a>
+      </div>
+      <div class="footer-col">
+        <h5>Pro vás</h5>
+        <a href="darkovy-poukaz.html">Dárkový poukaz</a>
+        <a href="album-k-vytisteni.html">Album k&nbsp;vytištění</a>
+        <a href="rady-pred-focenim.html">Rady a&nbsp;tipy</a>
+      </div>
+      <div class="footer-col">
+        <h5>Kontakt</h5>
+        <a href="tel:+420774547333">+420 774 547 333</a>
+        <a href="mailto:innaguba@seznam.cz">innaguba@seznam.cz</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Sledujte mě</h5>
+      <a href="https://www.instagram.com/innaguba.pro/">Instagram</a>
+      <a href="https://www.facebook.com/fotoatelierinnaguba/">Facebook</a>
+      <a href="https://www.pinterest.com/innagubaphoto/">Pinterest</a>
+    </div>
+    <a href="#" class="proof-teaser-link back to-top"><span>Zpět nahoru</span><svg class="back-icon to-top-icon" viewBox="0 0 12 32" aria-hidden="true"><path d="M6 31V1M1 6l5-5 5 5"/></svg></a>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-imprint"><span>© 2026 Mgr. Inna Macháč Guba</span><span class="footer-imprint-sep"> • </span><span>IČO: 03660656 • Zapsáno v&nbsp;živnostenském rejstříku</span></span>
+    <div class="footer-legal">
+      <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a>
+      <a href="obchodni-podminky.html">Obchodní podmínky</a>
+    </div>
+  </div>
+</section>
+
+<div class="cookie-bar" hidden>
+  <p><span class="cookie-long">Web používá cookies nezbytné pro své fungování. S&nbsp;vaším souhlasem také cookies Google Ads, díky kterým vím, jestli moje reklamy fungují, a&nbsp;přehrávače Vimeo u&nbsp;videí.</span><span class="cookie-short">Nezbytné cookies a&nbsp;se souhlasem i&nbsp;Google Ads a&nbsp;Vimeo.</span> <a href="ochrana-osobnich-udaju.html">Více o&nbsp;cookies</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-reject">Pouze nezbytné</button>
+    <button type="button" class="cookie-accept">Přijmout vše</button>
+  </div>
+</div>
+
+<script src="js/script.js?v=200"></script>
+
+</body>
+</html>
