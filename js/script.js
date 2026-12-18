@@ -270,8 +270,8 @@ document.querySelectorAll('[data-row]').forEach(row => {
     const lines = [];
     if (balicek) lines.push(`Mám zájem o balíček ${balicek}.`);
     if (params.has('vizitka')) lines.push('Mám slevu 10 % z vizitky.');
-    // from the mini-focení offer: the chosen time goes into Kdy; mini sessions are only in the studio
-    if (params.has('mini')) {
+    // from the mini-focení offer (switched off 17. 12. 2026, old links no longer prefill it): the chosen time goes into Kdy; mini sessions are only in the studio
+    if (false && params.has('mini')) {
       if (select) select.value = 'Vánoční mini focení';
       const termin = form.querySelector('[name="termin"]');
       const den = params.get('den');
@@ -979,8 +979,10 @@ document.querySelectorAll('[data-row]').forEach(row => {
       ['mini-ultrazvuk', 'Nastávající rodiče se opírají čely a drží snímek z ultrazvuku'],
     ],
   };
+  // switched off 17. 12. 2026 at her request (no more mini sessions on the web); set to false to bring it back
+  const OFF = true;
   const days = MINI.days.filter(d => Date.now() < Date.parse(d.until));
-  if (!days.length) return;
+  if (OFF || !days.length) return;
   // the weekday comes from the date itself (19. 12. is a Saturday): "Neděle 6. a 13. 12." when all
   // the days left share one, "6., 13. a 19. 12." when they don't, or just the one day that is left
   const weekday = d => miniWeekday(d.date);
