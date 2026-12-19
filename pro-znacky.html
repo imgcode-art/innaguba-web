@@ -20,6 +20,8 @@
 body.bz-dark { --paper:#111111; --ink:#F5F3EF; --ink-heading:#F5F3EF; --ink-subheading:#F5F3EF; --ink-body:rgba(245,243,239,0.72); --line:rgba(245,243,239,0.16); background:var(--paper); color:var(--ink); }
 body.bz-dark header { background:var(--paper); border-bottom-color:var(--line); }
 body.bz-dark .home-logo, body.bz-dark .nav-links a, body.bz-dark .nav-parent { color:var(--ink); }
+@media (min-width:801px){ body.bz-dark .nav-links a:hover, body.bz-dark .nav-links a.active, body.bz-dark .nav-parent:hover { color:var(--paper); background:var(--ink); } }
+@media (max-width:800px){ body.bz-dark .nav-links a:hover, body.bz-dark .nav-links a.active { color:var(--ink); background:none; } }
 body.bz-dark .nav-toggle span { background:var(--ink); }
 
 /* one label style for the whole page */
@@ -99,6 +101,7 @@ body.bz-dark .nav-toggle span { background:var(--ink); }
       </div>
       <a href="o-mne.html">O&nbsp;mně</a>
       <a href="cenik.html">Ceník</a>
+      <a href="docs/inna-machac-guba-zivotopis.pdf" target="_blank" rel="noopener">Životopis</a>
       <a href="kontakt.html">Kontakt</a>
       <a href="tel:+420774547333" class="nav-call">+420 774 547 333</a>
     </div>
@@ -213,14 +216,11 @@ body.bz-dark .nav-toggle span { background:var(--ink); }
           <dt>Ateliér</dt>
           <dd><a href="https://www.google.com/maps/search/?api=1&query=Pellicova+640%2F19%2C+602+00+Brno" target="_blank" rel="noopener">Pellicova 640/19, 602&nbsp;00 Brno</a></dd>
         </div>
-        <div class="contact-info-item">
-          <dt>Životopis</dt>
-          <dd><a href="docs/inna-machac-guba-zivotopis.pdf" target="_blank" rel="noopener">Stáhnout PDF</a></dd>
-        </div>
       </dl>
       <div class="contact-info-actions">
         <a href="mailto:innaguba@seznam.cz" class="about-cta-btn contact-info-cta">Napište mi</a>
         <a href="tel:+420774547333" class="proof-teaser-link contact-info-call">nebo zavolejte</a>
+        <a href="docs/inna-machac-guba-zivotopis.pdf" target="_blank" rel="noopener" class="proof-teaser-link contact-info-call">Životopis</a>
       </div>
     </div>
   </div>
