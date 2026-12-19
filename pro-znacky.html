@@ -30,6 +30,7 @@ body.bz-dark .home-logo, body.bz-dark .nav-links a, body.bz-dark .nav-parent { c
 @media (min-width:801px){ body.bz-dark .nav-links a:hover, body.bz-dark .nav-links a.active, body.bz-dark .nav-parent:hover { color:var(--paper); background:var(--ink); } }
 @media (max-width:800px){ body.bz-dark .nav-links a:hover, body.bz-dark .nav-links a.active { color:var(--ink); background:none; } }
 body.bz-dark .nav-toggle span { background:var(--ink); }
+body.bz-dark .footer-quote { font-style:normal; font-weight:500; }
 
 /* one label style for the whole page */
 .bz-label, .bz-tags li { font-family: var(--sans); font-size:12px; font-weight:400; text-transform:uppercase; letter-spacing:.16em; color: var(--ink-body); }
@@ -86,7 +87,8 @@ body.bz-dark .nav-toggle span { background:var(--ink); }
   .bz-project { padding-top: var(--space-8); }
   .bz-head { grid-template-columns: 1fr; gap: var(--space-4); text-align:center; margin-bottom: var(--space-5); }
   .bz-desc p { margin:0 auto; }
-  .bz-tags { justify-content:center; }
+  .bz-tags { flex-direction:column; align-items:center; gap: var(--space-1); }
+  .bz-tags li + li::before { content:none; }
 }
 </style>
 </head>
@@ -232,6 +234,7 @@ body.bz-dark .nav-toggle span { background:var(--ink); }
 </section>
 
 <section class="closing-footer wrap dark-panel">
+  <p class="footer-quote">Lidé, řemeslo a&nbsp;příběh.</p>
   <div class="footer-cols">
     <a href="index.html" class="footer-logo" aria-label="Inna Guba – srdce za objektivem, úvodní stránka">
       <span class="footer-logo-mark">
