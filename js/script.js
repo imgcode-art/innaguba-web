@@ -235,6 +235,22 @@ document.querySelectorAll('[data-row]').forEach(row => {
   document.addEventListener('click', e => {
     if (e.target.closest('a[href^="tel:"], a[href^="mailto:"]')) trackConversion(ADS.contact);
   });
+  // the ad click's id (gclid…) only reaches Google once cookies are accepted — often a page or
+  // two later, when it's no longer in the address. Until then it rides along in the address of
+  // internal links (nothing is stored on the device), so the enquiry is still credited to the ad
+  (() => {
+    const params = new URLSearchParams(location.search);
+    const ids = ['gclid', 'gbraid', 'wbraid'].filter(k => params.has(k));
+    if (!ids.length) return;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || adsLoaded) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin) return;
+      ids.forEach(k => { if (!url.searchParams.has(k)) url.searchParams.set(k, params.get(k)); });
+      a.href = url.href;
+    }, true);
+  })();
 
   // ---------- Cookie consent bar ----------
   // v2 since Google Ads joined Vimeo (27 Nov 2026): an earlier "accepted" did not cover ads,
